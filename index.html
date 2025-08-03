@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDR Analysis System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section id="loginScreen" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-shield-alt"></i>
+                <h1>CDR Analysis System</h1>
+                <p>Secure Admin Access</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <p class="login-info">Default: admin / admin123</p>
+            </form>
+        </div>
+    </section>
+
+    <section id="dashboard" class="dashboard hidden">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-bar"></i>
+                    CDR Fraud Detection
+                </div>
+                <div class="header-actions">
+                    <span class="user-info">Welcome, Admin</span>
+                    <button id="logoutBtn" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section id="uploadSection" class="upload-section">
+                <div class="upload-card">
+                    <div class="upload-header">
+                        <h2><i class="fas fa-upload"></i> Upload CDR File</h2>
+                        <button id="downloadSample" class="sample-btn">
+                            <i class="fas fa-file-download"></i> Download Sample
+                        </button>
+                    </div>
+                    <div id="dropZone" class="drop-zone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & drop your CDR file here or click to browse</p>
+                        <p class="file-types">Supported formats: .xlsx, .xls, .csv</p>
+                        <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" class="hidden">
+                    </div>
+                    <div id="fileInfo" class="file-info hidden">
+                        <div class="file-details">
+                            <i class="fas fa-file-alt"></i>
+                            <span id="fileName"></span> (<span id="fileSize"></span>)
+                        </div>
+                        <button id="processFile" class="process-btn">
+                            <i class="fas fa-cog"></i> Process File
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="loadingIndicator" class="loading-indicator hidden">
+                <div class="spinner"></div>
+                <p>Processing CDR data and detecting fraud patterns...</p>
+            </section>
+
+            <section id="statsSection" class="stats-section hidden">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-database"></i></div>
+                        <div class="stat-content">
+                            <h3 id="totalRecords">0</h3>
+                            <p>Total Records</p>
+                        </div>
+                    </div>
+                    <div class="stat-card suspicious">
+                        <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="stat-content">
+                            <h3 id="suspiciousRecords">0</h3>
+                            <p>Suspicious Records</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-phone"></i></div>
+                        <div class="stat-content">
+                            <h3 id="uniqueNumbers">0</h3>
+                            <p>Unique Numbers</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-chart-pie"></i></div>
+                        <div class="stat-content">
+                            <h3 id="fraudPercentage">0%</h3>
+                            <p>Fraud Rate</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="controlsSection" class="controls-section hidden">
+                <div class="controls-card">
+                    <div class="controls-header">
+                        <h3><i class="fas fa-filter"></i> Fraud Detection Filters</h3>
+                        <div class="control-actions">
+                            <button id="exportBtn" class="export-btn">
+                                <i class="fas fa-file-export"></i> Export Results
+                            </button>
+                            <button id="clearFilters" class="clear-btn">
+                                <i class="fas fa-times"></i> Clear Filters
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filters-grid">
+                        <div class="filter-group">
+                            <label for="fraudType">Fraud Type:</label>
+                            <select id="fraudType" class="filter-select">
+                                <option value="">All Fraud Types</option>
+                                <option value="Manipulated Numbers">Manipulated Numbers</option>
+                                <option value="Series Numbers">Series Numbers</option>
+                                <option value="Duplicate Calls">Duplicate Calls</option>
+                                <option value="Same From, Multiple To">Same From, Multiple To</option>
+                                <option value="Same To, Multiple From">Same To, Multiple From</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="clientFilter">Client:</label>
+                            <select id="clientFilter" class="filter-select">
+                                <option value="">All Clients</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="searchNumber">Search Number:</label>
+                            <input type="text" id="searchNumber" placeholder="Enter phone number">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="resultsSection" class="results-section hidden">
+                <div class="results-card">
+                    <div class="results-header">
+                        <h3><i class="fas fa-table"></i> Fraud Detection Results</h3>
+                        <span class="results-info" id="resultsCount">0 records found</span>
+                    </div>
+                    <div class="table-container">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th data-sort="client">Client <i class="fas fa-sort"></i></th>
+                                    <th data-sort="fromNumber">From Number <i class="fas fa-sort"></i></th>
+                                    <th data-sort="toNumber">To Number <i class="fas fa-sort"></i></th>
+                                    <th data-sort="duration">Duration <i class="fas fa-sort"></i></th>
+                                    <th>Fraud Type</th>
+                                    <th>Explanation</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsBody"></tbody>
+                        </table>
+                    </div>
+                    <div id="resultsPagination" class="pagination hidden">
+                        <button id="resultsPrevPage" class="page-btn"><i class="fas fa-chevron-left"></i> Previous</button>
+                        <div id="resultsPageNumbers" class="page-numbers"></div>
+                        <button id="resultsNextPage" class="page-btn">Next <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="fraud-detection.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
